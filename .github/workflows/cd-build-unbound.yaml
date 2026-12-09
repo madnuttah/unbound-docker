@@ -131,7 +131,7 @@ jobs:
           allowed-endpoints: >
             auth.docker.io:443
             dl-cdn.alpinelinux.org:443
-            docker-images-prod.s3.dualstack.us-east-1.amazonaws.com
+            docker-images-prod.s3.dualstack.us-east-1.amazonaws.com:443
             github.com:443
             keyserver.ubuntu.com:443
             pgp.surf.nl:443
