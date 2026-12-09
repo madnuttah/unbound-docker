@@ -199,8 +199,8 @@ jobs:
 
           echo ">>> Build command completed. Verifying push..."
 
-          if ! docker pull --quiet "${IMAGE_TAG}" &>/dev/null; then
-            echo "ERROR: Image push failed - image not found on registry: ${IMAGE_TAG}"
+          if ! docker buildx imagetools inspect "${IMAGE_TAG}"; then
+            echo "ERROR: Manifest not found on registry: ${IMAGE_TAG}"
             docker buildx rm "${BUILDER_NAME}" || true
             exit 1
           fi
