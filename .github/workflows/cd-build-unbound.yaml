@@ -115,10 +115,10 @@ jobs:
             
           - arch: ppc64le
             platform: linux/ppc64le
-            runner: ubuntu-latest
+            runner: ubuntu-26.04-ppc64le-p10
           - arch: s390x
             platform: linux/s390x
-            runner: ubuntu-latest
+            runner: ubuntu-26.04-s390x
 
     env:
       DOCKERHUB_SLUG: "madnuttah/unbound"
