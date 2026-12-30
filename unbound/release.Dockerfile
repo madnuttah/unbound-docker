@@ -125,13 +125,14 @@ RUN set -xe; \
     protobuf-c \
     hiredis \
     expat && \
-  /usr/local/unbound/unbound.d/sbin/unbound-anchor -v -a /usr/local/unbound/iana.d/root.key || true && \
-  test -s /usr/local/unbound/iana.d/root.key && \
   mkdir -p \
-    /usr/local/unbound/conf.d \
-    /usr/local/unbound/certs.d \
-    /usr/local/unbound/zones.d \
-    /usr/local/unbound/log.d && \
+    "/usr/local/unbound/conf.d/" \
+    "/usr/local/unbound/certs.d/" \
+    "/usr/local/unbound/zones.d/" \
+    "/usr/local/unbound/log.d/" \
+    "/usr/local/unbound/iana.d/" && \
+  /usr/local/unbound/unbound.d/sbin/unbound-anchor -l | sed -n '1p' > /usr/local/unbound/iana.d/root.key && \
+  test -s /usr/local/unbound/iana.d/root.key && \
   touch /usr/local/unbound/log.d/unbound.log && \
   chown -R _unbound:_unbound /usr/local/unbound && \
   ln -s /dev/random /usr/local/unbound/unbound.d/random && \
